@@ -1,3 +1,4 @@
+no_resolve: true
 domain_set:
   - onedrive.live.com
   - login.live.com

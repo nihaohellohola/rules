@@ -1,3 +1,4 @@
+no_resolve: true
 domain_set:
   - api.msn.com
   - assets.msn.com

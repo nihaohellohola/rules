@@ -1,3 +1,4 @@
+no_resolve: true
 domain_set:
   - adx.halomobi.com
   - live-im.blued.cn
@@ -18,20 +19,20 @@ domain_keyword_set:
   - bkaivl2daed
   - tlivesource
 domain_regex_set:
-  - ^https://static\.blued\.com/patch/530-680-1\.png$
-  - ^https://www\.bldimg\.cn/ad.*
+  - ^https://static\\.blued\\.com/patch/530-680-1\\.png$
+  - ^https://www\\.bldimg\\.cn/ad.*
   - https://argo.blued.cn/blued/promote.*
   - https://argo.blued.cn/blued/adms/.*
   - https://argo.blued.cn/blued/splash.*
   - https://argo.blued.cn/blued/launch/adms
   - https://social.blued.cn/users/.*/joy
-  - ^https:\/\/social\.blued\.cn\/users\/recommend$
+  - ^https:\\/\\/social\\.blued\\.cn\\/users\\/recommend$
   - https://.*/users/chatroom/nearby/
   - https://.*/users/recommend
   - https://.*/users/call
   - https://.*/users/chatroom/im/recommend
   - https://voice.irisgw.cn/users/chatroom/im/recommend
   - https://voice.blued.cn/users/chatroom/im/recommend
-  - ^https://static\.blued\.com/patch/.*
+  - ^https://static\\.blued\\.com/patch/.*
   - https://social.irisgw.cn/users/recommend
-  - ^https://www\.bldimg\.cn/nearby/(.*)
+  - ^https://www\\.bldimg\\.cn/nearby/(.*)

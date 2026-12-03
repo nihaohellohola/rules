@@ -1,3 +1,4 @@
+no_resolve: true
 domain_set:
   - guzzoni.apple.com
   - apple-relay.apple.com

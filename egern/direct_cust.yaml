@@ -1,3 +1,4 @@
+no_resolve: true
 domain_set:
   - r.inews.qq.com
 domain_suffix_set:
