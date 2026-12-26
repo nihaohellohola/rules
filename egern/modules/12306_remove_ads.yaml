@@ -1,7 +1,7 @@
 name: "12306去广告"
 description: "过滤12306应用内广告及开屏广告"
-author: "RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]"
-icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png"
+author: "RuCu6[https://github.com/RuCu6], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]"
+icon: "https://hub.kelee.one/icons/app/12306.png"
 mitm:
   hostnames:
     - "ad.12306.cn"
@@ -14,7 +14,7 @@ scriptings:
   - http_request:
       name: "移除12306应用内广告"
       match: "^https:\\/\\/mobile\\.12306\\.cn\\/otsmobile\\/app\\/mgs\\/mgw\\.htm$"
-      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JavaScript/12306/12306_remove_ads.js"
+      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/12306/12306_remove_ads.js"
 body_rewrites:
   - response_jq:
       match: "^https:\\/\\/ad\\.12306\\.cn\\/ad\\/ser\\/getAdList$"

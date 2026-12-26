@@ -1,7 +1,7 @@
 name: "哔哩哔哩去广告"
 description: "过滤哔哩哔哩广告、移除青少年模式弹窗和交互式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。\\n\\n空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。"
 author: "kokoryh[https://github.com/kokoryh]"
-icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
+icon: "https://hub.kelee.one/icons/app/Bilibili.png"
 mitm:
   hostnames:
     - "grpc.biliapi.net"
@@ -39,7 +39,7 @@ scriptings:
   - http_request:
       name: "空降助手"
       match: "^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$"
-      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js"
+      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js"
       timeout: 10
       body_required: true
       binary_body: true
@@ -49,7 +49,7 @@ scriptings:
   - http_request:
       name: "请求处理"
       match: "^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$"
-      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js"
+      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_proto_request_kokoryh.js"
       timeout: 10
       body_required: true
       binary_body: true
@@ -58,7 +58,7 @@ scriptings:
   - http_response:
       name: "ProtoBuf处理"
       match: "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$"
-      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js"
+      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_proto_response_kokoryh.js"
       body_required: true
       binary_body: true
       arguments:
@@ -66,7 +66,7 @@ scriptings:
   - http_response:
       name: "移除直播间广告"
       match: "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/(?:app-interface\\/v2\\/index\\/feed|app-room\\/v1\\/index\\/getInfoBy(?:Room|User))\\?"
-      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JavaScript/Bilibili/Bilibili_json_kokoryh.js"
+      script_url: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/js/Bilibili/Bilibili_json_kokoryh.js"
       body_required: true
 http:
   rewrite:
@@ -83,7 +83,7 @@ body_rewrites:
       filter: ".data |= with_entries(if .key | IN(\"show\", \"event_list\") then .value = [] else . end)"
   - response_jq:
       match: "^https:\\/\\/app\\.bilibili\\.com\\/x\\/resource\\/show\\/tab\\/v2\\?"
-      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JQLang/Bilibili/tab_Bilibili_remove_ads.jq"
+      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/Bilibili/tab_Bilibili_remove_ads.jq"
   - response_jq:
       match: "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/feed\\/index\\?"
       filter: "if .data.items then .data.items |= map(select((.banner_item == null) and (.ad_info == null) and (.card_goto == \"av\") and (.card_type | IN(\"small_cover_v2\", \"large_cover_single_v9\", \"large_cover_v1\")))) end"
@@ -104,7 +104,7 @@ body_rewrites:
       filter: "delpaths([[\"data\", \"common_equip\"]])"
   - response_jq:
       match: "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/account\\/mine(\\/ipad)?\\?"
-      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JQLang/Bilibili/mine_Bilibili_remove_ads.jq"
+      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/Bilibili/mine_Bilibili_remove_ads.jq"
   - response_jq:
       match: "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/account\\/myinfo\\?"
       filter: ".data.vip |= if . != null and .status == 0 then . + { status: 1, type: 2, due_date: 9005270400000, role: 15 } else . end"

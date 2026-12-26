@@ -1,7 +1,7 @@
 name: "高德地图去广告"
 description: "移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。"
-author: "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]"
-icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Amap.png"
+author: "可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]"
+icon: "https://hub.kelee.one/icons/app/Amap.png"
 mitm:
   hostnames:
     - "m5.amap.com"
@@ -32,7 +32,7 @@ body_rewrites:
       filter: "delpaths([[\"data\", \"adStatementConfig\"], [\"data\", \"adCustomerRetainArchitecture\"], [\"data\", \"adImEntryConfig\"], [\"data\", \"adVenueConfig\"], [\"data\", \"adPerfSwitch\"], [\"data\", \"EndNaviC3AdCard\"], [\"data\", \"infoCpcReport\"], [\"data\", \"hotsaleConfig\"], [\"data\", \"marketing_resource_config\"], [\"data\", \"coupon_risk_asac\"], [\"data\", \"commonCouponSceneLog\"], [\"data\", \"sug_coupon_opt\"], [\"data\", \"giftEntryConfig\"], [\"data\", \"splashscreen\"], [\"data\", \"SplashScreenControl\"], [\"data\", \"splashview_config\"], [\"data\", \"feedback_banner\"], [\"data\", \"TrainOrderBanner\"], [\"data\", \"nearby_business_popup\"], [\"data\", \"shortcut_popup_frequency\"], [\"data\", \"tel_retention_popup\"], [\"data\", \"hotel_activity\"], [\"data\", \"taxi_activity\"], [\"data\", \"hotel_privilege\"], [\"data\", \"sportsActivityConfig\"], [\"data\", \"activity_qingke_contry_control\"], [\"data\", \"920bestwishes\"], [\"data\", \"custom_consultdata\", \"widget_guide\"], [\"data\", \"free_ride\"], [\"data\", \"homepage_resource_config\"], [\"data\", \"home_message_guide\"], [\"data\", \"hotel_tipsicon\"], [\"data\", \"sur_bar\"], [\"data\", \"nearby_map_entry_guide\"], [\"data\", \"comment_info\"], [\"data\", \"small_biz_index\"], [\"data\", \"small_biz_fun\"], [\"data\", \"setpagesearch\"], [\"data\", \"wallet\"]])"
   - response_jq:
       match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/frogserver\\/aocs\\/updatable\\/1\\?"
-      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JQLang/Amap/updatable.jq"
+      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/Amap/updatable.jq"
   - response_jq:
       match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/dsp\\/profile\\/index\\/nodefaasv3\\?"
       filter: "del(.data.tipData, .data.wallet) | .data.cardList |= map(select(.dataKey == \"MineNewFootprintCard\" or .dataKey == \"MineNewBEntranceCardV4\")) | (.data.cardList[] | select(.dataKey == \"MineNewBEntranceCardV4\") | .content.entranceList_1) |= map(select(.id == 7 or .id == 8 or .id == 10 or .id == 17)) | (.data.cardList[] | select(.dataKey == \"MineNewBEntranceCardV4\") | .content.entranceList_2) |= map(select(.id == 32 or .id == 4 or .id == 9 or .id == 16 or .id == 14))"
@@ -71,7 +71,7 @@ body_rewrites:
       filter: "delpaths([[\"data\", \"modules\", \"combineReviews\", \"data\", \"write_comment\", \"btnRightTag\"], [\"data\", \"modules\", \"combineReviews\", \"data\", \"write_comment\", \"title\"]])"
   - response_jq:
       match: "^https:\\/\\/info\\.amap\\.com\\/ws\\/shield\\/search\\/poi\\/detail\\?"
-      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/kelee/JQLang/Amap/search_poi_detail.jq"
+      filter: "https://raw.githubusercontent.com/fkingikelee/fkikelee/main/Resource/hub.kelee.one/jq/Amap/search_poi_detail.jq"
   - response_jq:
       match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/smartui\\/near_recommend\\?"
       filter: "delpaths([[\"data\", \"operation_activity\"]])"
