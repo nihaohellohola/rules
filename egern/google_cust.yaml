@@ -1,7 +1,6 @@
-no_resolve: true
 domain_suffix_set:
   - googleadservices.com
   - clickcease.com
   - doubleclick.net
 domain_regex_set:
-  - ^http://google\\.com
+  - ^http://google\.com

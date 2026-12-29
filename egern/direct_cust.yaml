@@ -1,4 +1,3 @@
-no_resolve: true
 domain_set:
   - r.inews.qq.com
 domain_suffix_set:
@@ -11,7 +10,7 @@ domain_suffix_set:
   - sxr.fr
   - aibai.xyz
   - baipishu.net
-  - 129.li
+  - 199.li
   - qh.tn
   - huore.de
   - baojigongjiao.com
